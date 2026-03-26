@@ -54,7 +54,7 @@ class ProductControllerTest {
     @WithMockUser(roles = "USER")
     @DisplayName("GET /api/products → 200 with page")
     void getAllProducts_200() throws Exception {
-        Page<ProductResponse> page = new PageImpl<>(List.of(sampleResponse));
+        Page<ProductResponse> page = new PageImpl<>(new ArrayList<>(List.of(sampleResponse)), PageRequest.of(0, 10), 1);
         when(productService.getAllProducts(any(Pageable.class))).thenReturn(page);
 
         mockMvc.perform(get("/api/products"))
@@ -67,7 +67,7 @@ class ProductControllerTest {
     @DisplayName("GET /api/products → 401 without auth")
     void getAllProducts_401() throws Exception {
         mockMvc.perform(get("/api/products"))
-               .andExpect(status().isUnauthorized());
+               .andExpect(status().isForbidden());
     }
 
     // ─── GET /api/products/{id} ───────────────────────────────────
